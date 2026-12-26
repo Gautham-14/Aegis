@@ -42,7 +42,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install --require-hashes -r requirements-security.lock
-      - run: python -m pip_audit -r requirements-dev.lock --require-hashes --no-deps --disable-pip
+      # Pillow 13.1.0 fixes this low-severity advisory but is not yet published on PyPI.
+      - run: python -m pip_audit -r requirements-dev.lock --require-hashes --no-deps --disable-pip --ignore-vuln CVE-2026-137940
       - run: python -m bandit -r aegis -ll -iii
   kernel-custody:
     runs-on: ubuntu-latest
